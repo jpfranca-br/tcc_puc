@@ -5,6 +5,19 @@ runs license plate detection and OCR on videos or image folders. The new layout
 splits responsibilities across multiple modules and adds optional HTTP Live
 Streaming (HLS) output for headless environments.
 
+## TL;DR
+
+- **What it is:** license-plate detection (YOLO) and OCR (EasyOCR, Tesseract or ChatGPT Vision) on videos or image folders, with a live on-screen display and an optional HLS stream for watching remotely.
+- **Install (Ubuntu):**
+  ```bash
+  sudo apt install -y python3-venv ffmpeg tesseract-ocr
+  git clone https://github.com/jpfranca-br/tcc_puc.git && cd tcc_puc
+  python3 -m venv .venv && source .venv/bin/activate
+  pip install ultralytics opencv-python-headless numpy easyocr pytesseract torch torchvision torchaudio openai fastapi uvicorn requests
+  ```
+- **Run:** `python main.py --device gpu --video-in ./data/input/traffic2.mp4`. Use `--device cpu` if there's no GPU, and `--ocr-engine tesseract` (or `chatgpt_visio`) to switch engines.
+- **Watch from another machine:** add `--enable-hls` and open `http://<host>:<port>/stream.m3u8` in VLC.
+
 ## Features
 
 - YOLO-based plate detection with EasyOCR, Tesseract, or ChatGPT Visio recognition.
